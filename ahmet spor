@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { motion } from "framer-motion";
+import { Plus, Trash2 } from "lucide-react";
+
+export default function EmergentStyleApp() {
+  const [exercises, setExercises] = useState([]);
+  const [name, setName] = useState("");
+  const [sets, setSets] = useState("");
+  const [reps, setReps] = useState("");
+  const [rir, setRir] = useState("2");
+  const [rest, setRest] = useState(90);
+  const [week, setWeek] = useState(1);
+
+  const addExercise = () => {
+    if (!name || !sets || !reps) return;
+
+    const progressionLoad = week === 1 ? "Base Load" : week === 2 ? "+2.5%" : week === 3 ? "+5%" : "Deload (-10%)";
+
+    const newExercise = {
+      id: Date.now(),
+      name,
+      sets,
+      reps,
+      rir,
+      rest,
+      progressionLoad,
+    };
+
+    setExercises([...exercises, newExercise]);
+    setName("");
+    setSets("");
+    setReps("");
+  };
+
+  const deleteExercise = (id) => {
+    setExercises(exercises.filter((ex) => ex.id !== id));
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <div className="max-w-4xl mx-auto">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-4xl font-bold mb-6 text-center"
+        >
+          🧠 Emergent Style Program Designer
+        </motion.h1>
+
+        <Card className="mb-6 rounded-2xl shadow-xl">
+          <CardContent className="p-6 space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                placeholder="Exercise Name (Squat)"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <Select value={rir} onValueChange={setRir}>
+                <SelectTrigger>
+                  <SelectValue placeholder="RIR" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="0">RIR 0</SelectItem>
+                  <SelectItem value="1">RIR 1</SelectItem>
+                  <SelectItem value="2">RIR 2</SelectItem>
+                  <SelectItem value="3">RIR 3</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              <Input
+                placeholder="Sets"
+                value={sets}
+                onChange={(e) => setSets(e.target.value)}
+              />
